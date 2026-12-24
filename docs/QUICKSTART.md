@@ -9,7 +9,7 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=expert_polymer
 DB_USER=postgres
-DB_PASSWORD=ВАШ_ПАРОЛЬ_СЮДА
+DB_PASSWORD=<your-local-password>
 PORT=3000
 ```
 

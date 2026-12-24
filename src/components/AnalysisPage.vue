@@ -8,8 +8,7 @@
             Анализ композитных материалов
           </h1>
           <p class="page-description">
-            Загрузите изображение вашего композитного материала для проведения 
-            глубокого анализа с использованием нейронных сетей
+            Демонстрация интерфейса. Изображение остаётся в браузере, модель не запускается.
           </p>
         </div>
       </div>
@@ -65,7 +64,7 @@
             </div>
             <div class="preview-actions">
               <button class="btn-primary-large" @click="startAnalysis" :disabled="isAnalyzing">
-                <span v-if="!isAnalyzing">Начать анализ</span>
+                <span v-if="!isAnalyzing">Запустить демо</span>
                 <span v-else class="loading-container">
                   <div class="loading"></div>
                   Анализируем...
@@ -79,7 +78,7 @@
             <div class="progress-container">
               <div class="progress-header">
                 <h3>Анализ в процессе</h3>
-                <p>Нейронная сеть анализирует структуру материала...</p>
+                <p>Показываем этапы обработки на примере.</p>
               </div>
               <div class="progress-bar">
                 <div class="progress-fill" :style="{ width: progress + '%' }"></div>
@@ -109,7 +108,7 @@
           <div class="results-section" v-if="analysisComplete">
             <div class="results-header">
               <h2>Результаты анализа</h2>
-              <p>Анализ завершен успешно</p>
+              <p>Демонстрация завершена. Измерения не проводились.</p>
             </div>
             
             <div class="results-content">
@@ -155,28 +154,8 @@
                     </div>
 
                     <div class="data-section">
-                      <h4>Выявленные особенности</h4>
-                      <div class="features-list">
-                        <div class="feature-item">
-                          <div class="feature-icon">✓</div>
-                          <span>Дефекты не обнаружены</span>
-                        </div>
-                        <div class="feature-item">
-                          <div class="feature-icon">✓</div>
-                          <span>Однородная структура</span>
-                        </div>
-                        <div class="feature-item">
-                          <div class="feature-icon">✓</div>
-                          <span>Хорошее качество поверхности</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="data-section">
-                      <h4>Рекомендации</h4>
-                      <div class="recommendations">
-                        <p>Материал соответствует стандартам качества. Рекомендуется дополнительное тестирование механических свойств.</p>
-                      </div>
+                      <h4>Ограничения демо</h4>
+                      <p>Показан пример формы результатов. Для оценки материала необходима обработка изображения моделью.</p>
                     </div>
                   </div>
                 </div>
@@ -187,7 +166,7 @@
             <div class="results-actions">
               <button class="btn-primary" @click="downloadReport">
                 <div class="icon-download"></div>
-                Скачать отчет
+                Скачать описание демо
               </button>
               <button class="btn-secondary" @click="newAnalysis">
                 <div class="icon-refresh"></div>
@@ -313,8 +292,18 @@ const completeAnalysis = () => {
 }
 
 const downloadReport = () => {
-  // Placeholder for download functionality
-  console.log('Downloading report...')
+  const text = [
+    'Expert Polymer — демонстрация интерфейса',
+    'Файл: ' + fileName.value,
+    'Размер: ' + fileSize.value,
+    'Анализ не выполнялся. Данных измерений нет.'
+  ].join('\n')
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'polymer-demo.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 const newAnalysis = () => {

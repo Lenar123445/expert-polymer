@@ -145,6 +145,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../api/auth.js'
 import { ref, reactive, computed, watch } from 'vue'
 
 // Props
@@ -318,7 +319,7 @@ const handleRegister = async () => {
   isLoading.value = true
 
   try {
-    const response = await fetch('http://localhost:3000/api/register', {
+    const response = await fetch(`${API_URL}/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

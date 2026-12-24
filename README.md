@@ -1,29 +1,29 @@
-# expert-polymer
+# Expert Polymer
 
-This template should help get you started developing with Vue 3 in Vite.
+Прототип веб-интерфейса для работы с микроснимками композитных материалов. Пользователь выбирает изображение, видит превью и проходит по этапам обработки до экрана результатов.
 
-## Recommended IDE Setup
+![Главная страница](preview.png)
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+**Граница прототипа.** Изображение остаётся в браузере. В этой версии нет подключения к модели компьютерного зрения. Прогресс демонстрационный, а скачиваемый текстовый файл содержит только сведения о файле и статус демо.
 
-## Customize configuration
+## Устройство
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- [Страница анализа](src/components/AnalysisPage.vue) — выбор файла, drag-and-drop, предпросмотр, состояние обработки и выгрузка.
+- [Корневой компонент](src/App.vue) — переключение экранов, формы регистрации и входа.
+- [Express API](server.js) и [схема PostgreSQL](query.sql) — учебный пример работы с учётными записями. Для локальных тестов используйте вымышленные данные. Механизм входа не готов для публичного сервиса.
 
-## Project Setup
+## Локальный запуск
 
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
+Понадобятся Node.js 22.12+ и PostgreSQL. Установите зависимости и создайте отдельную локальную БД с таблицей пользователей.
 
 ```sh
-npm run dev
+npm ci
+createdb -U postgres polymer_dev
+psql -U postgres -d polymer_dev -f query.sql
 ```
 
-### Compile and Minify for Production
+Скопируйте [.env.example](.env.example) в `.env` и заполните реквизиты локальной БД. Запустите `npm run api` и в другом терминале `npm run dev`. Откройте адрес Vite, зарегистрируйте тестовую учётную запись и выберите изображение. Для главного экрана достаточно Vite.
 
-```sh
-npm run build
-```
+Запросы к `/api` в режиме разработки проксируются на порт 3000. Можно задать другой адрес с префиксом пути через `VITE_API_URL`. Не добавляйте секреты в переменные VITE.
+
+Проверка сборки — `npm run build`. При размещении сборки настройте прокси для API отдельно.
